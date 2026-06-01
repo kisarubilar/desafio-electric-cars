@@ -1,0 +1,317 @@
+/* ==========================================
+   RESET UNIVERSAL Y VARIABLES
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ffffff;
+  color: #333333;
+}
+
+/* Colores corporativos basados en tus capturas */
+:root {
+  --blue-primary: #004080;
+  --bg-gray-light: #e0e0e0;
+  --border-card: #eaeaea;
+}
+
+/* ==========================================
+   1. LAYOUT MOBILE (Por Defecto: Menos de 576px)
+   ========================================== */
+.store-container {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: 
+    "nav"
+    "filters"
+    "content"
+    "footer";
+}
+
+/* --- ASIGNACIÓN DE ÁREAS --- */
+.main-nav { grid-area: nav; }
+.filters-section { grid-area: filters; }
+.main-content { grid-area: content; }
+.main-footer { grid-area: footer; }
+
+/* --- DISEÑO COMPONENTES: NAVBAR MOBILE --- */
+.main-nav {
+  background-color: var(--blue-primary);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Ocultamos elementos de escritorio en mobile */
+.nav-links, .sidebar-socials {
+  display: none;
+}
+
+.menu-toggle {
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* --- DISEÑO COMPONENTES: FILTROS --- */
+.filters-section {
+  background-color: var(--bg-gray-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+  gap: 8px;
+}
+
+.filters-section label {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.select-container select {
+  width: 280px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 0.95rem;
+}
+
+/* --- DISEÑO COMPONENTES: CONTENIDO PRINCIPAL --- */
+.main-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Grilla de productos (En Mobile es 1 sola columna) */
+.cars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 400px; /* Evita que la tarjeta se deforme a lo ancho */
+}
+
+/* Tarjetas con Flexbox (Requerimiento 4) */
+.car-card {
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.img-wrapper {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.img-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.car-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.car-info h3 {
+  font-size: 1.1rem;
+  font-weight: normal;
+  color: #444;
+}
+
+.btn-more {
+  background-color: var(--blue-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 24px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Paginación Flexbox */
+.pagination {
+  display: flex;
+  gap: 5px;
+}
+
+.pagination a {
+  color: var(--blue-primary);
+  padding: 8px 14px;
+  text-decoration: none;
+  border: 1px solid var(--border-card);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.pagination a.active {
+  background-color: transparent;
+  color: #a0aec0;
+  border-color: var(--border-card);
+}
+
+/* --- DISEÑO COMPONENTES: FOOTER MOBILE --- */
+.main-footer {
+  background-color: var(--blue-primary);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+  gap: 8px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 15px;
+  font-size: 1.2rem;
+}
+
+.main-footer p {
+  font-size: 0.85rem;
+}
+
+
+/* ==========================================
+   2. REQUERIMIENTO 1 Y 2: LAYOUT ESCRITORIO (Media Query > 576px)
+   ========================================== */
+@media (min-width: 576px) {
+  
+  /* Redefinimos completamente el esqueleto con CSS Grid */
+  .store-container {
+    grid-template-columns: 200px 1fr; /* Barra de navegación lateral de 200px fija */
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 
+      "nav filters"
+      "nav content"
+      "nav footer"; /* El Footer ahora pasa al fondo de la sección derecha o bajo el nav */
+  }
+
+  /* El footer se reubica a la derecha en pantallas grandes */
+  .store-container {
+    grid-template-areas: 
+      "nav filters"
+      "nav content"
+      "nav footer";
+  }
+
+  /* --- MUTACIÓN COMPONENTE: NAVBAR SE TRANSFORMA EN SIDEBAR --- */
+  .main-nav {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 30px 20px;
+    gap: 40px;
+    height: 100%;
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: none; /* Ocultamos hamburguesa */
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    list-style: none;
+    width: 100%;
+  }
+
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover {
+    opacity: 1;
+  }
+
+  /* Redes sociales se anclan abajo en el sidebar */
+  .sidebar-socials {
+    display: flex;
+    gap: 15px;
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    font-size: 1.2rem;
+  }
+
+  /* --- MUTACIÓN COMPONENTE: FILTROS A LA DERECHA HORIZONTAL --- */
+  .filters-section {
+    flex-direction: row;
+    justify-content: center;
+    padding: 10px 20px;
+    height: 60px;
+    gap: 15px;
+  }
+
+  .select-container select {
+    width: auto;
+    min-width: 200px;
+  }
+
+  /* --- MUTACIÓN COMPONENTE: GRILLA EXPANDIDA EN ESCRITORIO --- */
+  .main-content {
+    padding: 30px;
+    align-items: stretch; /* Permite que la paginación se mantenga centrada pero la grilla use el ancho */
+  }
+
+  .cars-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    max-width: 100%; /* Rompe el candado de mobile para expandirse */
+    gap: 25px;
+  }
+
+  .pagination {
+    align-self: center;
+    margin-top: 20px;
+  }
+
+  /* --- MUTACIÓN COMPONENTE: FOOTER --- */
+  .main-footer {
+    background-color: var(--blue-primary);
+    padding: 15px;
+  }
+
+  /* Ocultamos las redes en el footer porque ya se muestran a la izquierda en el sidebar */
+  .main-footer .footer-socials {
+    display: none;
+  }
+}
